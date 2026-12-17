@@ -1,0 +1,27 @@
+[Unit]
+Description=Созыв — Telegram-бот, отмечает всех участников беседы
+After=network-online.target
+Wants=network-online.target
+ConditionPathExists=/etc/sozyv/token
+
+[Service]
+User=sozyv
+Group=sozyv
+StateDirectory=sozyv
+StateDirectoryMode=0700
+LoadCredential=token:/etc/sozyv/token
+ExecStart=/opt/sozyv/venv/bin/python /opt/sozyv/sozyv.py
+Restart=always
+RestartSec=10
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+MemoryMax=128M
+
+[Install]
+WantedBy=multi-user.target
